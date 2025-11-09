@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Bill</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Appointment</label>
+        <select name="appointment_id" class="form-control" required>
+            {% for a in appointments %}
+            <option value="{{ a.appointment_id }}" {% if bill.appointment_id==a.appointment_id %}selected{% endif %}>{{ a.patient_name }} ({{ a.doctor_name }}, {{ a.date }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Amount</label>
+        <input type="number" name="amount" class="form-control" step="0.01" value="{{ bill.amount }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Payment Status</label>
+        <select name="payment_status" class="form-control">
+            <option {% if bill.payment_status=='Paid' %}selected{% endif %}>Paid</option>
+            <option {% if bill.payment_status=='Pending' %}selected{% endif %}>Pending</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="/billing" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

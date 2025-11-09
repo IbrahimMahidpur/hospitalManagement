@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Appointment</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Patient</label>
+        <select name="patient_id" class="form-control" required>
+            {% for p in patients %}
+            <option value="{{ p.patient_id }}" {% if appointment.patient_id==p.patient_id %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Doctor</label>
+        <select name="doctor_id" class="form-control" required>
+            {% for d in doctors %}
+            <option value="{{ d.doctor_id }}" {% if appointment.doctor_id==d.doctor_id %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" value="{{ appointment.date }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Time</label>
+        <input type="time" name="time" class="form-control" value="{{ appointment.time }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Status</label>
+        <select name="status" class="form-control">
+            <option {% if appointment.status=='Scheduled' %}selected{% endif %}>Scheduled</option>
+            <option {% if appointment.status=='Completed' %}selected{% endif %}>Completed</option>
+            <option {% if appointment.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="/appointments" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Billing</h2>
+<a href="/add_bill" class="btn btn-success mb-2">Add Bill</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Appointment</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bills %}
+        <tr>
+            <td>{{ b.bill_id }}</td>
+            <td>{{ b.appointment_id }}</td>
+            <td>{{ b.patient_name }}</td>
+            <td>{{ b.doctor_name }}</td>
+            <td>{{ b.date }}</td>
+            <td>{{ b.amount }}</td>
+            <td>{{ b.payment_status }}</td>
+            <td>
+                <a href="/edit_bill/{{ b.bill_id }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/delete_bill/{{ b.bill_id }}" class="btn btn-danger btn-sm" onclick="return confirm('Delete this bill?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

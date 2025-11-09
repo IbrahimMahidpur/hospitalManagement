@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctors</h2>
+<a href="/add_doctor" class="btn btn-success mb-2">Add Doctor</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Specialization</th><th>Phone</th><th>Email</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.doctor_id }}</td>
+            <td>{{ d.name }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.phone }}</td>
+            <td>{{ d.email }}</td>
+            <td>
+                <a href="/edit_doctor/{{ d.doctor_id }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/delete_doctor/{{ d.doctor_id }}" class="btn btn-danger btn-sm" onclick="return confirm('Delete this doctor?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

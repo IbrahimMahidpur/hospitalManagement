@@ -1,0 +1,45 @@
+# Hospital Management System ER Diagram (Textual Description)
+
+Entities:
+
+1. Admin
+   - admin_id (PK)
+   - username
+   - password
+
+2. Patient
+   - patient_id (PK)
+   - name
+   - age
+   - gender
+   - contact
+   - address
+
+3. Doctor
+   - doctor_id (PK)
+   - name
+   - specialization
+   - phone
+   - email
+
+4. Appointment
+   - appointment_id (PK)
+   - patient_id (FK) → Patient.patient_id
+   - doctor_id (FK) → Doctor.doctor_id
+   - date
+   - time
+   - status
+
+5. Billing
+   - bill_id (PK)
+   - appointment_id (FK) → Appointment.appointment_id
+   - amount
+   - payment_status
+
+Relationships:
+
+- Patient (1) —— (M) Appointment (M) —— (1) Doctor
+- Appointment (1) —— (1) Billing
+- Admin manages all entities (for authentication only)
+
+# You can use this file as input for ER diagram generators like dbdiagram.io, draw.io, or others.
